@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central de Ajuda — Repediu (Protótipo Light)</title>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --surface2: #F4F0EA;
+    --border: #E8E2D8;
+    --border-strong: #D8D0C2;
+    --accent: #e72a4b;
+    --accent-glow: rgba(231,42,75,0.08);
+    --accent-soft: rgba(231,42,75,0.12);
+    --text: #1A1A1A;
+    --text-muted: #6B6B6B;
+    --text-light: #999;
+    --green: #16A34A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Mulish', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    padding: 52px 48px 44px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .header-inner { max-width: 960px; margin: 0 auto; }
+  .logo-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .logo-pill {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    padding: 5px 14px;
+    border-radius: 6px;
+  }
+  .logo-sep { color: var(--border-strong); font-size: 18px; }
+  .logo-label { color: var(--text-muted); font-size: 13px; font-weight: 500; }
+
+  h1 {
+    font-size: clamp(26px, 4vw, 44px);
+    font-weight: 800;
+    line-height: 1.15;
+    max-width: 640px;
+    color: var(--text);
+  }
+  h1 em { color: var(--accent); font-style: normal; }
+  .subtitle {
+    margin-top: 12px;
+    color: var(--text-muted);
+    font-size: 15px;
+    max-width: 520px;
+  }
+
+  /* ── SEARCH ── */
+  .search-wrap {
+    margin-top: 28px;
+    max-width: 480px;
+    position: relative;
+  }
+  .search-wrap input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 12px 44px 12px 16px;
+    color: var(--text);
+    font-family: 'Mulish', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .search-wrap input::placeholder { color: var(--text-light); }
+  .search-wrap input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+  .search-icon {
+    position: absolute;
+    right: 14px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    font-size: 16px;
+    pointer-events: none;
+  }
+
+  /* ── LAYOUT ── */
+  .page-body {
+    display: flex;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 48px 80px;
+    gap: 32px;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 24px;
+    align-self: flex-start;
+  }
+  .sidebar-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 12px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all 0.15s;
+    margin-bottom: 2px;
+    border: 1px solid transparent;
+    text-decoration: none;
+  }
+  .nav-item:hover {
+    background: var(--surface2);
+    color: var(--text);
+  }
+  .nav-item.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: rgba(231,42,75,0.2);
+  }
+  .nav-icon { font-size: 15px; }
+
+  /* ── MAIN CONTENT ── */
+  .main { flex: 1; min-width: 0; }
+
+  /* ── CATEGORY SECTION ── */
+  .category-section {
+    margin-bottom: 40px;
+    display: none;
+  }
+  .category-section.visible { display: block; }
+
+  .cat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cat-icon-wrap {
+    width: 40px; height: 40px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(231,42,75,0.2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .cat-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .cat-desc { font-size: 13px; color: var(--text-muted); margin-top: 1px; }
+  .cat-count {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: var(--surface);
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  /* ── ACCORDION ITEM ── */
+  .accordion-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    transition: all 0.2s;
+  }
+  .accordion-item:hover {
+    border-color: var(--border-strong);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .accordion-item.open {
+    border-color: rgba(231,42,75,0.3);
+    box-shadow: 0 2px 8px rgba(231,42,75,0.06);
+  }
+
+  .accordion-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text);
+    font-family: 'Mulish', sans-serif;
+  }
+  .acc-play {
+    width: 28px; height: 28px;
+    background: var(--surface2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+    transition: background 0.2s, color 0.2s;
+    color: var(--text-muted);
+  }
+  .accordion-item.open .acc-play {
+    background: var(--accent);
+    color: #fff;
+  }
+  .acc-title {
+    font-size: 14px;
+    font-weight: 600;
+    flex: 1;
+    color: var(--text);
+  }
+  .acc-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: rgba(22,163,74,0.1);
+    color: var(--green);
+    border: 1px solid rgba(22,163,74,0.25);
+  }
+  .acc-chevron {
+    color: var(--text-light);
+    font-size: 12px;
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+  .accordion-item.open .acc-chevron { transform: rotate(180deg); }
+
+  /* ── ACCORDION BODY ── */
+  .accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  .accordion-body.open { max-height: 800px; }
+
+  .acc-content {
+    padding: 0 20px 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* VIDEO PLACEHOLDER */
+  .video-wrap {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    aspect-ratio: 16/9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 16px 0;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .video-wrap:hover { border-color: rgba(231,42,75,0.4); }
+  .video-wrap iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+    border-radius: 10px;
+  }
+  .video-placeholder-icon {
+    width: 52px; height: 52px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(231,42,75,0.25);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .video-placeholder-text {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+    max-width: 260px;
+    line-height: 1.5;
+  }
+  .video-placeholder-text strong { color: var(--accent); }
+
+  /* RESUMO */
+  .acc-summary {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  /* PONTOS */
+  .acc-points {
+    list-style: none;
+    margin-bottom: 12px;
+  }
+  .acc-points li {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 4px 0;
+    padding-left: 18px;
+    position: relative;
+  }
+  .acc-points li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 11px;
+    top: 5px;
+    font-weight: 700;
+  }
+
+  /* ── CHECKLIST ITEM ── */
+  .checklist {
+    list-style: none;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .checklist li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-box {
+    width: 18px; height: 18px;
+    border: 2px solid var(--border-strong);
+    border-radius: 4px;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    background: var(--surface);
+  }
+  .check-box.checked {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+  }
+  .empty-state .emoji { font-size: 40px; margin-bottom: 12px; }
+  .empty-state p { font-size: 14px; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 100%;
+    background: var(--surface);
+  }
+  footer span { font-size: 12px; color: var(--text-muted); }
+  .repediu-badge {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    letter-spacing: 1px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    header { padding: 36px 24px 32px; }
+    .page-body { flex-direction: column; padding: 24px 24px 60px; gap: 24px; }
+    .sidebar { width: 100%; position: static; }
+    .sidebar-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .nav-item { margin-bottom: 0; }
+    footer { padding: 20px 24px; }
+  }
+
+  /* ── LOGIN SCREEN ── */
+  #loginScreen {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 24px;
+  }
+  #loginScreen::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  #loginScreen::after {
+    content: '';
+    position: absolute;
+    bottom: -200px; left: -200px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(231,42,75,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .login-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px 36px;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+  }
+  .login-logo {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 2px;
+    padding: 6px 16px;
+    border-radius: 6px;
+    display: inline-block;
+    margin-bottom: 24px;
+  }
+  .login-title {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .login-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+  }
+  .login-input-wrap {
+    position: relative;
+    margin-bottom: 12px;
+  }
+  #passwordInput {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 14px 44px 14px 16px;
+    color: var(--text);
+    font-family: 'Mulish', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  #passwordInput::placeholder { color: var(--text-light); }
+  #passwordInput:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+    background: var(--surface);
+  }
+  #passwordInput.error { border-color: var(--accent); animation: shake 0.4s; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+  .toggle-eye {
+    position: absolute;
+    right: 12px; top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-light);
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px;
+  }
+  .toggle-eye:hover { color: var(--text); }
+  .login-btn {
+    width: 100%;
+    background: var(--accent);
+    border: none;
+    color: #fff;
+    padding: 13px 16px;
+    border-radius: 10px;
+    font-family: 'Mulish', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+    margin-top: 8px;
+  }
+  .login-btn:hover { background: #d41f3f; }
+  .login-error {
+    font-size: 12px;
+    color: var(--accent);
+    margin-top: 10px;
+    min-height: 16px;
+    font-weight: 600;
+  }
+  .login-hint {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 24px;
+    line-height: 1.6;
+  }
+  body.locked { overflow: hidden; }
+</style>
+</head>
+<body class="locked">
+
+<!-- ══ TELA DE LOGIN ══ -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo">REPEDIU</div>
+    <div class="login-title">Central de Ajuda</div>
+    <div class="login-subtitle">Acesso restrito — informe a senha para entrar</div>
+    <div class="login-input-wrap">
+      <input type="password" id="passwordInput" placeholder="Digite a senha..." onkeydown="if(event.key==='Enter') checkLogin()" autofocus />
+      <button class="toggle-eye" onclick="togglePassword()" title="Mostrar/ocultar senha">👁</button>
+    </div>
+    <button class="login-btn" onclick="checkLogin()">Entrar</button>
+    <div class="login-error" id="loginError"></div>
+    <div class="login-hint">Acesso exclusivo para parceiros, colaboradores<br>e clientes autorizados da Repediu.</div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo-row">
+      <div class="logo-pill">REPEDIU</div>
+      <div class="logo-sep">/</div>
+      <div class="logo-label">Central de Ajuda</div>
+    </div>
+    <h1>Tudo que você precisa para <em>operar com confiança</em></h1>
+    <p class="subtitle">Vídeos e guias práticos organizados por tema — para parceiros, CS, vendas e clientes.</p>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Buscar um tópico..." oninput="filterSearch()" />
+      <span class="search-icon">🔍</span>
+    </div>
+  </div>
+</header>
+
+<!-- BODY -->
+<div class="page-body">
+
+  <!-- SIDEBAR NAV -->
+  <nav class="sidebar">
+    <div class="sidebar-label">Categorias</div>
+    <div class="sidebar-nav">
+      <a class="nav-item active" onclick="showAll(this)" href="#">
+        <span class="nav-icon">📋</span> Todos os tópicos
+      </a>
+      <a class="nav-item" onclick="showCategory('integracao', this)" href="#">
+        <span class="nav-icon">🔌</span> Integração
+      </a>
+      <a class="nav-item" onclick="showCategory('campanhas', this)" href="#">
+        <span class="nav-icon">📣</span> Campanhas
+      </a>
+      <a class="nav-item" onclick="showCategory('analytics', this)" href="#">
+        <span class="nav-icon">📊</span> Food Analytics
+      </a>
+      <a class="nav-item" onclick="showCategory('crm', this)" href="#">
+        <span class="nav-icon">👥</span> CRM & Segmentação
+      </a>
+      <a class="nav-item" onclick="showCategory('acesso', this)" href="#">
+        <span class="nav-icon">🔐</span> Acesso & Usuários
+      </a>
+      <a class="nav-item" onclick="showCategory('onboarding', this)" href="#">
+        <span class="nav-icon">🚀</span> Onboarding do Parceiro
+      </a>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main" id="mainContent">
+
+    <!-- ══ INTEGRAÇÃO ══ -->
+    <section class="category-section visible" data-cat="integracao">
+      <div class="cat-header">
+        <div class="cat-icon-wrap">🔌</div>
+        <div>
+          <div class="cat-title">Integração</div>
+          <div class="cat-desc">Como conectar PDV, cardápio e sistemas externos</div>
+        </div>
+        <div class="cat-count">4 conteúdos</div>
+      </div>
+
+      <div class="accordion-item" data-search="integrar pdv cardápio repediu conectar sistema">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <div class="acc-play">▶</div>
+          <div class="acc-title">Como integrar o PDV ou cardápio com a Repediu</div>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="acc-content">
+            <div class="video-wrap">
+              <iframe src="https://www.youtube.com/embed/rmkbrmy1s4w" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <p class="acc-summary">Aprenda a conectar seu PDV ou cardápio digital à plataforma Repediu do zero, em poucos minutos.</p>
+            <ul class="acc-points">
+              <li>Acessar as configurações de integração</li>
+              <li>Selecionar o sistema a ser conectado</li>
+              <li>Inserir as credenciais e autorizar</li>
+              <li>Validar se os dados estão sincronizando</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" data-search="pedidos não sincronizando erro falha integração">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <div class="acc-play">▶</div>
+          <div class="acc-title">Pedidos não sincronizando — o que fazer</div>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="acc-content">
+            <div class="video-wrap">
+              <div class="video-placeholder-icon">🎬</div>
+              <div class="video-placeholder-text">Vídeo em breve<br><strong>Cole o link do YouTube aqui</strong></div>
+            </div>
+            <p class="acc-summary">Principais causas de falha na sincronização de pedidos e como resolver cada uma delas.</p>
+            <ul class="acc-points">
+              <li>Verificar status da integração</li>
+              <li>Reconectar o sistema</li>
+              <li>Contatar o suporte se o problema persistir</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" data-search="ifood anota aí saipos integração">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <div class="acc-play">▶</div>
+          <div class="acc-title">Integração com iFood, Anota Aí e Saipos</div>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="acc-content">
+            <div class="video-wrap">
+              <div class="video-placeholder-icon">🎬</div>
+              <div class="video-placeholder-text">Vídeo em breve<br><strong>Cole o link do YouTube aqui</strong></div>
+            </div>
+            <p class="acc-summary">Passo a passo específico para conectar iFood, Anota Aí e Saipos com a Repediu.</p>
+            <ul class="acc-points">
+              <li>Diferenças entre cada integração</li>
+              <li>Onde encontrar as credenciais em cada plataforma</li>
+              <li>Como validar após a conexão</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" data-search="múltiplas unidades conta rede franquia">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <div class="acc-play">▶</div>
+          <div class="acc-title">Conectando múltiplas unidades na mesma conta</div>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="acc-content">
+            <div class="video-wrap">
+              <div class="video-placeholder-icon">🎬</div>
+              <div class="video-placeholder-text">Vídeo em breve<br><strong>Cole o link do YouTube aqui</strong></div>
+            </div>
+            <p class="acc-summary">Como adicionar e gerenciar mais de uma unidade dentro da mesma conta Repediu.</p>
+            <ul class="acc-points">
+              <li>Acessar o menu de unidades</li>
+              <li>Adicionar nova unidade</li>
+              <li>Alternar entre unidades na plataforma</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CAMPANHAS ══ -->
+    <section class="category-section visible" data-cat="campanhas">
+      <div class="cat-header">
+        <div class="cat-icon-wrap">📣</div>
+        <div>
+          <div class="cat-title">Campanhas</div>
+          <div class="cat-desc">WhatsApp, SMS, RCS, voz e e-mail</div>
+        </div>
+        <div class="cat-count">4 conteúdos</div>
+      </div>
+
+      <div class="accordion-item" data-search="criar disparar campanha whatsapp mensagem">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <div class="acc-play">▶</div>
+          <div class="acc-title">Como criar e disparar uma campanha de WhatsApp</div>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="acc-content">
+            <div class="video-wrap">
+              <div class="video-placeholder-icon">🎬</div>
+              <div class="video-placeholder-text">Vídeo em breve<br><strong>Cole o link do YouTube aqui</strong></div>
+            </div>
+            <p class="acc-summary">Crie uma campanha de WhatsApp do zero — da segmentação ao disparo.</p>
+            <ul class="acc-points">
+              <li>Acessar o menu de Campanhas</li>
+              <li>Selecionar o segmento</li>
+              <li>Configurar a mensagem</li>
+              <li>Agendar ou disparar</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" data-search="segmentar base clientes filtro público enviar">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <div class="acc-play">▶</div>
+          <div class="acc-title">Como segmentar a base antes de enviar</div>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="acc-content">
+            <div class="video-wrap">
+              <div class="video-placeholder-icon">🎬</div>
+              <div class="video-placeholder-text">Vídeo em breve<br><strong>Cole o link do YouTube aqui</strong></div>
+            </div>
+            <p class="acc-summary">Use os filtros de segmentação para garantir que a campanha chegue para o público certo.</p>
+            <ul class="acc-points">
+              <li>Tipos de segmentação disponíveis</li>
+              <li>Como combinar filtros</li>
+              <li>Boas práticas antes de disparar</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" data-search="reativação clientes inativos sumidos recuperar">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <div class="acc-play">▶</div>
+          <div class="acc-title">Campanhas de reativação de clientes inativos</div>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="acc-content">
+            <div class="video-wrap">
+              <div class="video-placeholder-icon">🎬</div>
+              <div class="video-placeholder-text">Vídeo em breve<br><strong>Cole o link do YouTube aqui</strong></div>
+            </div>
+            <p class="acc-summary">Identifique clientes que pararam de pedir e crie campanhas certeiras para trazê-los de volta.</p>
+            <ul class="acc-points">
+              <li>Como filtrar clientes inativos</li>
+              <li>Mensagem ideal para reativação</li>
+              <li>Como acompanhar o resultado</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" data-search="agendar automático campanha recorrência programar">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <div class="acc-play">▶</div>
+          <div class="acc-title">Como agendar campanhas automáticas</div>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="acc-content">
+            <div class="video-wrap">
+              <div class="video-placeholder-icon">🎬</div>
+              <div class="video-placeholder-text">Vídeo em breve<br><strong>Cole o link do YouTube aqui</strong></div>
+            </div>
+            <p class="acc-summary">Configure campanhas para disparar automaticamente em datas e horários definidos.</p>
+            <ul class="acc-points">
+              <li>Acessar o agendamento</li>
+              <li>Definir data, hora e recorrência</li>
+              <li>Revisar antes de confirmar</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ FOOD ANALYTICS ══ -->
+    <section class="category-section visible" data-cat="analytics">
+      <div class="cat-header">
+        <div class="cat-icon-wrap">📊</div>
+        <div>
+          <div class="cat-title">Food Analytics</div>
+          <div class="cat-desc">Métricas, relatórios e interpretação de dados</div>
+        </div>
+        <div class="cat-count">4 conteúdos</div>
+      </div>
+
+      <div class="accordion-item" data-search="matriz rfv recência frequência valor interpretar">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <div class="acc-play">▶</div>
+          <div class="acc-title">Como interpretar a Matriz RFV</div>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="acc-content">
+            <div class="video-wrap">
+              <div class="video-placeholder-icon">🎬</div>
+              <div class="video-placeholder-text">Vídeo em breve<br><strong>Cole o link do YouTube aqui</strong></div>
+            </div>
+            <p class="acc-summary">Entenda o que significa cada quadrante da Matriz RFV e como usar esses dados para tomar decisões de marketing.</p>
+            <ul class="acc-points">
+              <li>O que é Recência, Frequência e Valor</li>
+              <li>Como ler cada segmento da matriz</li>
+              <li>Quais ações tomar para cada grupo</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" data-search="retenção recompra taxa análise clientes">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <div class="acc-play">▶</div>
+          <div class="acc-title">Analisando retenção e recompra</div>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="acc-content">
+            <div class="video-wrap">
+              <div class="video-placeholder-icon">🎬</div>
+              <div class="video-placeholder-text">Vídeo em breve<br><strong>Cole o link do YouTube aqui</strong></div>
+            </div>
+            <p class="acc-summary">Acompanhe a taxa de clientes que voltam a pedir e entenda o que está influenciando esse número.</p>
+            <ul class="acc-points">
+              <li>Onde encontrar o relatório de retenção</li>
+              <li>Como ler os gráficos</li>
+              <li>O que fazer quando a retenção cai</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" data-search="ltv lifetime value previsão receita cliente">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <div class="acc-play">▶</div>
+          <div class="acc-title">Entendendo a Previsão de LTV</div>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="acc-content">
+            <div class="video-wrap">
+              <div class="video-placeholder-icon">🎬</div>
+              <div class="video-placeholder-text">Vídeo em breve<br><strong>Cole o link do YouTube aqui</strong></div>
+            </div>
+            <p class="acc-summary">O que é LTV, como a Repediu calcula e como usar essa informação para priorizar clientes.</p>
+            <ul class="acc-points">
+              <li>Conceito de LTV no contexto de delivery</li>
+              <li>Como a previsão é gerada</li>
+              <li>Como usar o LTV nas campanhas</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" data-search="atribuição conversão relatório campanha resultado">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <div class="acc-play">▶</div>
+          <div class="acc-title">Relatório de Atribuição de Conversão</div>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="acc-content">
+            <div class="video-wrap">
+              <div class="video-placeholder-icon">🎬</div>
+              <div class="video-placeholder-text">Vídeo em breve<br><strong>Cole o link do YouTube aqui</strong></div>
+            </div>
+            <p class="acc-summary">Saiba quais campanhas geraram pedidos de verdade usando o relatório de atribuição.</p>
+            <ul class="acc-points">
+              <li>O que é atribuição de conversão</li>
+              <li>Como acessar e filtrar o relatório</li>
+              <li>Como apresentar o resultado para o cliente</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CRM ══ -->
+    <section class="category-section visible" data-cat="crm">
+      <div class="cat-header">
+        <div class="cat-icon-wrap">👥</div>
+        <div>
+          <div class="cat-title">CRM & Segmentação</div>
+          <div class="cat-desc">Base de clientes, perfis e jornadas</div>
+        </div>
+        <div class="cat-count">3 conteúdos</div>
+      </div>
+
+      <div class="accordion-item" data-search="segmentos personalizados criar filtrar clientes grupos">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <div class="acc-play">▶</div>
+          <div class="acc-title">Como criar segmentos personalizados</div>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="acc-content">
+            <div class="video-wrap">
+              <div class="video-placeholder-icon">🎬</div>
+              <div class="video-placeholder-text">Vídeo em breve<br><strong>Cole o link do YouTube aqui</strong></div>
+            </div>
+            <p class="acc-summary">Crie grupos de clientes com base em comportamento, frequência, ticket médio e muito mais.</p>
+            <ul class="acc-points">
+              <li>Acessar o menu de segmentação</li>
+              <li>Escolher os filtros certos</li>
+              <li>Salvar e nomear o segmento</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" data-search="unificação base ia duplicados clientes">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <div class="acc-play">▶</div>
+          <div class="acc-title">Unificação de Base com IA</div>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="acc-content">
+            <div class="video-wrap">
+              <div class="video-placeholder-icon">🎬</div>
+              <div class="video-placeholder-text">Vídeo em breve<br><strong>Cole o link do YouTube aqui</strong></div>
+            </div>
+            <p class="acc-summary">Como a IA da Repediu elimina registros duplicados e unifica a base de clientes automaticamente.</p>
+            <ul class="acc-points">
+              <li>Por que registros duplicados são um problema</li>
+              <li>Como ativar a unificação</li>
+              <li>Como validar o resultado</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" data-search="jornadas relacionamento fluxo automação comportamento">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <div class="acc-play">▶</div>
+          <div class="acc-title">Configurando Jornadas de Relacionamento</div>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="acc-content">
+            <div class="video-wrap">
+              <div class="video-placeholder-icon">🎬</div>
+              <div class="video-placeholder-text">Vídeo em breve<br><strong>Cole o link do YouTube aqui</strong></div>
+            </div>
+            <p class="acc-summary">Crie fluxos automáticos de mensagens baseados no comportamento do cliente.</p>
+            <ul class="acc-points">
+              <li>O que é uma jornada de relacionamento</li>
+              <li>Como criar um fluxo do zero</li>
+              <li>Exemplos práticos de jornadas</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ ACESSO ══ -->
+    <section class="category-section visible" data-cat="acesso">
+      <div class="cat-header">
+        <div class="cat-icon-wrap">🔐</div>
+        <div>
+          <div class="cat-title">Acesso & Usuários</div>
+          <div class="cat-desc">Permissões, logins e gestão de contas</div>
+        </div>
+        <div class="cat-count">2 conteúdos</div>
+      </div>
+
+      <div class="accordion-item" data-search="acesso parceiro conta cliente permissão vincular">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <div class="acc-play">▶</div>
+          <div class="acc-title">Como dar acesso de parceiro a uma conta de cliente</div>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="acc-content">
+            <div class="video-wrap">
+              <div class="video-placeholder-icon">🎬</div>
+              <div class="video-placeholder-text">Vídeo em breve<br><strong>Cole o link do YouTube aqui</strong></div>
+            </div>
+            <p class="acc-summary">Passo a passo para vincular um parceiro a uma conta de cliente na plataforma Repediu.</p>
+            <ul class="acc-points">
+              <li>Acessar as configurações da conta</li>
+              <li>Convidar o parceiro pelo e-mail</li>
+              <li>Definir o nível de permissão</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" data-search="senha redefinir usuários gerenciar login acesso">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <div class="acc-play">▶</div>
+          <div class="acc-title">Redefinir senha e gerenciar usuários</div>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="acc-content">
+            <div class="video-wrap">
+              <div class="video-placeholder-icon">🎬</div>
+              <div class="video-placeholder-text">Vídeo em breve<br><strong>Cole o link do YouTube aqui</strong></div>
+            </div>
+            <p class="acc-summary">Como redefinir senha de acesso e gerenciar os usuários vinculados a uma conta.</p>
+            <ul class="acc-points">
+              <li>Redefinir senha pelo e-mail</li>
+              <li>Adicionar ou remover usuários</li>
+              <li>Alterar permissões</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ ONBOARDING ══ -->
+    <section class="category-section visible" data-cat="onboarding">
+      <div class="cat-header">
+        <div class="cat-icon-wrap">🚀</div>
+        <div>
+          <div class="cat-title">Onboarding do Parceiro</div>
+          <div class="cat-desc">Primeiros passos para quem acabou de virar parceiro</div>
+        </div>
+        <div class="cat-count">3 conteúdos</div>
+      </div>
+
+      <div class="accordion-item" data-search="checklist primeiros passos parceiro início ativação">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <div class="acc-play">✅</div>
+          <div class="acc-title">Checklist — Primeiros passos como parceiro Repediu</div>
+          <span class="acc-badge">PRIORITÁRIO</span>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="acc-content">
+            <ul class="checklist" id="checklistItems">
+              <li><div class="check-box" onclick="toggleCheck(this)"></div> Acessar a plataforma pela primeira vez e explorar o menu</li>
+              <li><div class="check-box" onclick="toggleCheck(this)"></div> Assistir aos vídeos da categoria Integração</li>
+              <li><div class="check-box" onclick="toggleCheck(this)"></div> Conectar a conta do primeiro cliente</li>
+              <li><div class="check-box" onclick="toggleCheck(this)"></div> Criar o primeiro segmento de clientes</li>
+              <li><div class="check-box" onclick="toggleCheck(this)"></div> Disparar a primeira campanha de teste</li>
+              <li><div class="check-box" onclick="toggleCheck(this)"></div> Agendar reunião de alinhamento com o CS da Repediu</li>
+              <li><div class="check-box" onclick="toggleCheck(this)"></div> Assistir ao vídeo de apresentação da plataforma para clientes</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" data-search="apresentar plataforma novo cliente primeira reunião">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <div class="acc-play">▶</div>
+          <div class="acc-title">Como apresentar a plataforma para um novo cliente</div>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="acc-content">
+            <div class="video-wrap">
+              <div class="video-placeholder-icon">🎬</div>
+              <div class="video-placeholder-text">Vídeo em breve<br><strong>Cole o link do YouTube aqui</strong></div>
+            </div>
+            <p class="acc-summary">Como conduzir a primeira apresentação da Repediu para um cliente que acabou de contratar.</p>
+            <ul class="acc-points">
+              <li>O que mostrar na primeira reunião</li>
+              <li>Como explicar o valor da plataforma com dados</li>
+              <li>Como definir as primeiras metas com o cliente</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" data-search="onboarding restaurante delivery estruturar configuração">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <div class="acc-play">▶</div>
+          <div class="acc-title">Como estruturar o onboarding de um restaurante</div>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="acc-content">
+            <div class="video-wrap">
+              <div class="video-placeholder-icon">🎬</div>
+              <div class="video-placeholder-text">Vídeo em breve<br><strong>Cole o link do YouTube aqui</strong></div>
+            </div>
+            <p class="acc-summary">O passo a passo completo para fazer o onboarding de um novo restaurante ou delivery na plataforma.</p>
+            <ul class="acc-points">
+              <li>Sequência ideal de configuração</li>
+              <li>Primeiras campanhas recomendadas</li>
+              <li>Como garantir que o cliente veja resultado rápido</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EMPTY SEARCH STATE -->
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <div class="emoji">🔍</div>
+      <p>Nenhum resultado encontrado para sua busca.</p>
+    </div>
+
+  </main>
+</div>
+
+<footer>
+  <span>Repediu · Central de Ajuda · v1.0</span>
+  <div class="repediu-badge">REPEDIU</div>
+</footer>
+
+<script>
+  // ══ LOGIN COM HASH SHA-256 ══
+  const PASSWORD_HASH = 'ad69f8519311ce5279b6f91aa52793b9bebc6a818dd579267aa750684e2554a5';
+  const SESSION_KEY = 'repediu_auth_session';
+
+  async function sha256(text) {
+    const buf = new TextEncoder().encode(text);
+    const hash = await crypto.subtle.digest('SHA-256', buf);
+    return Array.from(new Uint8Array(hash))
+      .map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  async function checkLogin() {
+    const input = document.getElementById('passwordInput');
+    const errorEl = document.getElementById('loginError');
+    const value = input.value.trim();
+
+    if (!value) {
+      errorEl.textContent = 'Digite a senha para continuar';
+      input.classList.add('error');
+      setTimeout(() => input.classList.remove('error'), 400);
+      return;
+    }
+
+    const hash = await sha256(value);
+    if (hash === PASSWORD_HASH) {
+      try { sessionStorage.setItem(SESSION_KEY, '1'); } catch(e) {}
+      unlockSite();
+    } else {
+      errorEl.textContent = 'Senha incorreta. Tente novamente.';
+      input.classList.add('error');
+      input.value = '';
+      setTimeout(() => input.classList.remove('error'), 400);
+    }
+  }
+
+  function unlockSite() {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.body.classList.remove('locked');
+  }
+
+  function togglePassword() {
+    const input = document.getElementById('passwordInput');
+    input.type = input.type === 'password' ? 'text' : 'password';
+  }
+
+  (function() {
+    try {
+      if (sessionStorage.getItem(SESSION_KEY) === '1') unlockSite();
+    } catch(e) {}
+  })();
+
+  // ── ACCORDION ──
+  function toggleAcc(btn) {
+    const item = btn.closest('.accordion-item');
+    const body = item.querySelector('.accordion-body');
+    const isOpen = item.classList.contains('open');
+
+    document.querySelectorAll('.accordion-item.open').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.accordion-body').classList.remove('open');
+    });
+
+    if (!isOpen) {
+      item.classList.add('open');
+      body.classList.add('open');
+    }
+  }
+
+  function showAll(el) {
+    setActiveNav(el);
+    document.querySelectorAll('.category-section').forEach(s => s.classList.add('visible'));
+    document.getElementById('emptyState').style.display = 'none';
+  }
+
+  function showCategory(cat, el) {
+    setActiveNav(el);
+    document.querySelectorAll('.category-section').forEach(s => {
+      s.classList.toggle('visible', s.dataset.cat === cat);
+    });
+    document.getElementById('emptyState').style.display = 'none';
+  }
+
+  function setActiveNav(el) {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('searchInput').value = '';
+    document.querySelectorAll('.accordion-item').forEach(i => i.style.display = '');
+  }
+
+  function filterSearch() {
+    const q = document.getElementById('searchInput').value.toLowerCase().trim();
+    let anyVisible = false;
+
+    document.querySelectorAll('.category-section').forEach(s => s.classList.add('visible'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+    document.querySelectorAll('.accordion-item').forEach(item => {
+      if (!q) {
+        item.style.display = '';
+        anyVisible = true;
+        return;
+      }
+      const title = item.querySelector('.acc-title').textContent.toLowerCase();
+      const extra = (item.dataset.search || '').toLowerCase();
+      const match = title.includes(q) || extra.includes(q);
+      item.style.display = match ? '' : 'none';
+      if (match) anyVisible = true;
+    });
+
+    document.getElementById('emptyState').style.display = (q && !anyVisible) ? 'block' : 'none';
+  }
+
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    el.textContent = el.classList.contains('checked') ? '✓' : '';
+  }
+</script>
+
+</body>
+</html>
